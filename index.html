@@ -560,6 +560,25 @@
 <script>
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/ВАШ_ID'; 
 
+  // EmailJS: подставьте свои значения из кабинета emailjs.com
+  const EMAILJS_SERVICE_ID  = 'service_jty7bxc';
+  const EMAILJS_TEMPLATE_ID = 'template_n3jxjab';
+  const EMAILJS_PUBLIC_KEY  = 'sS9GiGOETpsICEgGx';
+
+  function sendConfirmationEmail(data) {
+    if ([EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY].some(v => v.indexOf('ВАШ_') === 0)) return;
+    fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: EMAILJS_SERVICE_ID,
+        template_id: EMAILJS_TEMPLATE_ID,
+        user_id: EMAILJS_PUBLIC_KEY,
+        template_params: data
+      })
+    }).catch(() => {});
+  }
+
   let isPromoApplied = false;
   const PROMO_CODE = 'GAZYAVATOP';
   const DISCOUNT_PERCENT = 15;
@@ -1222,6 +1241,16 @@
 
     $('#co-order').value = buildOrderText();
     const total = getDiscountedTotal();
+
+    sendConfirmationEmail({
+      to_name: $('#co-name').value.trim(),
+      to_email: $('#co-email').value.trim(),
+      phone: $('#co-phone').value.trim(),
+      address: $('#co-addr').value.trim(),
+      comment: $('#co-comment').value.trim() || '—',
+      order: $('#co-order').value,
+      total: fmt(total)
+    });
 
     const hasFormspree = FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT.indexOf('ВАШ_ID') === -1;
     if (hasFormspree){
