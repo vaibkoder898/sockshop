@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PitRush — питбайки и напитки для драйва</title>
+<title>Питбайки за гаражами</title>
 
 <!-- Библиотека для генерации QR-кода -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -44,9 +44,12 @@
   header{position:sticky;top:0;z-index:10;
          background:color-mix(in srgb, var(--bg) 92%, transparent);
          backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;text-decoration:none}
-  .logo span{color:var(--accent)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+  
+  /* Стили для SVG-логотипа */
+  .logo{display:flex;align-items:center;text-decoration:none;}
+  .logo svg{height:60px;width:auto;display:block;}
+  
   nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s;}
   nav a:hover{color:var(--ink)}
   .back-link{display:none;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
@@ -307,6 +310,7 @@
     .gallery img{aspect-ratio:4/3}
     .perks{grid-template-columns:1fr}
     .theme-panel{width:calc(100vw - 40px);max-width:300px}
+    .logo svg{height:46px;} /* Логотип чуть меньше на мобилках */
   }
 </style>
 </head>
@@ -314,7 +318,32 @@
 
 <header>
   <div class="wrap bar">
-    <a href="#/" class="logo" id="logoLink">Pit<span>Rush</span></a>
+    <a href="#/" class="logo" id="logoLink" aria-label="Питбайки за гаражами и газявой">
+      <!-- SVG логотип с банкой Газявы -->
+      <svg viewBox="0 0 350 125" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="342" height="117" rx="12" fill="#18181b" stroke="#f59e0b" stroke-width="4"/>
+        <rect x="10" y="10" width="330" height="105" rx="8" fill="none" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <path d="M22 52 L65 25 L108 52" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="52" cy="76" r="18" fill="none" stroke="#ffffff" stroke-width="4"/>
+        <circle cx="52" cy="76" r="6" fill="#f59e0b"/>
+        <line x1="52" y1="58" x2="52" y2="94" stroke="#ffffff" stroke-width="2"/>
+        <line x1="34" y1="76" x2="70" y2="76" stroke="#ffffff" stroke-width="2"/>
+        <line x1="39" y1="63" x2="65" y2="89" stroke="#ffffff" stroke-width="2"/>
+        <line x1="65" y1="63" x2="39" y2="89" stroke="#ffffff" stroke-width="2"/>
+        <g transform="translate(80, 56)">
+          <rect x="0" y="6" width="22" height="32" rx="4" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
+          <line x1="2" y1="10" x2="20" y2="10" stroke="#18181b" stroke-width="2"/>
+          <line x1="2" y1="34" x2="20" y2="34" stroke="#18181b" stroke-width="2"/>
+          <path d="M12 14 L7 22 L12 22 L10 30 L16 20 L11 20 Z" fill="#fef08a"/>
+          <circle cx="8" cy="1" r="2" fill="#4ade80"/>
+          <circle cx="15" cy="-3" r="2.5" fill="#4ade80"/>
+          <circle cx="11" cy="-8" r="1.5" fill="#bbf7d0"/>
+        </g>
+        <text x="122" y="54" font-family="Impact, Arial Black, sans-serif" font-size="26" fill="#ffffff" letter-spacing="1.5">ПИТБАЙКИ</text>
+        <rect x="122" y="64" width="205" height="28" rx="4" fill="#f59e0b"/>
+        <text x="224" y="83" font-family="Arial Black, sans-serif" font-size="13.5" font-weight="900" fill="#18181b" text-anchor="middle" letter-spacing="0.5">ЗА ГАРАЖАМИ И ГАЗЯВОЙ</text>
+      </svg>
+    </a>
     <a href="#/" class="back-link" id="backLink">← В каталог</a>
     <nav>
       <a href="#catalog">Каталог</a>
@@ -342,15 +371,15 @@
 
     <section class="wrap" id="catalog">
       <h2>Каталог питбайков</h2>
-      <p class="sub">Шесть моделей. Каждая — заряд адреналина.</p>
+      <p class="sub">Огромный выбор моделей — от детских до профессиональных трековых.</p>
       <div class="grid" id="productGrid"></div>
     </section>
 
     <section class="wrap" id="why">
-      <h2>Почему PitRush</h2>
+      <h2>Почему «Питбайки за гаражами»</h2>
       <p class="sub">Коротко и по делу.</p>
       <div class="features">
-        <div class="feature"><div class="ic">⚡</div><b>Мощные двигатели</b><p>От 125 до 160 куб. см. Мгновенный отклик на газ.</p></div>
+        <div class="feature"><div class="ic">⚡</div><b>Мощные двигатели</b><p>От 50 до 250 куб. см. Мгновенный отклик на газ.</p></div>
         <div class="feature"><div class="ic">🛠️</div><b>Усиленная подвеска</b><p>Пружины и амортизаторы, рассчитанные на прыжки и жёсткое бездорожье.</p></div>
         <div class="feature"><div class="ic">🚚</div><b>Доставка за 1–3 дня</b><p>По Москве — курьером, по России — СДЭК или Почтой.</p></div>
         <div class="feature"><div class="ic">↩️</div><b>Возврат 30 дней</b><p>Не подошло — вернём деньги без вопросов.</p></div>
@@ -414,9 +443,7 @@
 
     <section class="wrap section">
       <h2>Характеристики</h2>
-      <div class="specs" id="det-specs">
-        <!-- Заполняется динамически -->
-      </div>
+      <div class="specs" id="det-specs"></div>
     </section>
 
     <section class="wrap section">
@@ -430,7 +457,7 @@
 
 <footer id="footer">
   <div class="wrap">
-    <div>© 2026 PitRush · <a href="mailto:robrun272@gmail.com" class="link">robrun272@gmail.com</a></div>
+    <div>© 2026 Питбайки за гаражами · <a href="mailto:robrun272@gmail.com" class="link">robrun272@gmail.com</a></div>
     <div>
       Горячая линия: <a href="https://discord.gg/T9m7yE8Ny" class="phone" target="_blank" rel="noopener noreferrer">Discord-канал</a> · Оплата при получении · Доставка по РФ
     </div>
@@ -525,134 +552,321 @@
   const DISCOUNT_PERCENT = 15;
 
   const PRODUCTS = [
-    // --- ОСНОВНОЙ КАТАЛОГ (ПИТБАЙКИ) ---
+    // --- ПИТБАЙКИ (21 шт) ---
     { 
       id:'storm', name:'PitRush Storm 125', desc:'Лёгкий и резвый. Идеален для первых прыжков.', price:89900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/PitBike.jpg?width=600',
       sizes: ['125cc', '140cc'],
       colors: [{name:'Красный', hex:'#e63946'}, {name:'Черный', hex:'#1c1b19'}],
-      longDesc: 'PitRush Storm 125 — это малый вес, цепкая подвеска и двигатель, который моментально откликается на газ. Отличный выбор для тех, кто только начинает осваивать питбайк.',
-      specs: [
-        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
-        {dt:'Объём', dd:'125 куб. см'},
-        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
-        {dt:'Тормоза', dd:'Дисковые'},
-        {dt:'Вес', dd:'75 кг'}
-      ]
+      longDesc: 'PitRush Storm 125 — это малый вес, цепкая подвеска и двигатель, который моментально откликается на газ.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'125 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'75 кг'}]
     },
     { 
       id:'blaze', name:'PitRush Blaze 140', desc:'Золотая середина: мощность и контроль.', price:109900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CRF50_mod.jpg?width=600',
       sizes: ['140cc', '160cc'],
       colors: [{name:'Оранжевый', hex:'#f77f00'}, {name:'Синий', hex:'#2b4c7e'}],
-      longDesc: 'Blaze 140 — это баланс между мощностью и управляемостью. Двигатель 140 куб. см даёт уверенный подхват, а усиленная рама и амортизаторы позволяют прыгать выше и приземляться мягче.',
-      specs: [
-        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
-        {dt:'Объём', dd:'140 куб. см'},
-        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
-        {dt:'Тормоза', dd:'Дисковые'},
-        {dt:'Вес', dd:'82 кг'}
-      ]
+      longDesc: 'Blaze 140 — баланс между мощностью и управляемостью. Усиленная рама и амортизаторы.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'140 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'82 кг'}]
     },
     { 
       id:'kxd', name:'PitRush KXD Pro', desc:'Гоночная геометрия, жёсткая подвеска.', price:129900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/Kxd.jpg?width=600',
       sizes: ['140cc', '160cc'],
       colors: [{name:'Жёлтый', hex:'#e8c33d'}, {name:'Черный', hex:'#1c1b19'}],
-      longDesc: 'KXD Pro — это машина для трека. Более злая геометрия, регулируемые амортизаторы и двигатель 160 куб. см позволяют атаковать повороты и вылетать с трамплинов на полном газу.',
-      specs: [
-        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
-        {dt:'Объём', dd:'160 куб. см'},
-        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
-        {dt:'Тормоза', dd:'Дисковые'},
-        {dt:'Вес', dd:'86 кг'}
-      ]
+      longDesc: 'KXD Pro — машина для трека. Регулируемые амортизаторы и двигатель 160 куб. см.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'160 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'86 кг'}]
     },
     { 
       id:'rm85', name:'PitRush RM85', desc:'Лёгкий, как перо, злой, как пчела.', price:95900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki_RM85_01.jpg?width=600',
       sizes: ['85cc', '125cc'],
       colors: [{name:'Синий', hex:'#2b4c7e'}, {name:'Белый', hex:'#ffffff'}],
-      longDesc: 'RM85 — это классика малого класса. Небольшой вес, отзывчивый двигатель и надёжная конструкция делают его отличным выбором для обучения и активного отдыха.',
-      specs: [
-        {dt:'Двигатель', dd:'2-тактный, бензиновый'},
-        {dt:'Объём', dd:'85 куб. см'},
-        {dt:'Коробка передач', dd:'Механическая, 6 ступеней'},
-        {dt:'Тормоза', dd:'Дисковые'},
-        {dt:'Вес', dd:'68 кг'}
-      ]
+      longDesc: 'RM85 — классика малого класса. Небольшой вес, отзывчивый двигатель и надёжная конструкция.',
+      specs: [{dt:'Двигатель', dd:'2-тактный'}, {dt:'Объём', dd:'85 куб. см'}, {dt:'КПП', dd:'Механическая, 6 ст.'}, {dt:'Вес', dd:'68 кг'}]
     },
     { 
       id:'pw50', name:'PitRush PW50', desc:'Стартовая модель для детей и новичков.', price:54900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/Yam_PW50.jpg?width=600',
       sizes: ['50cc'],
       colors: [{name:'Белый', hex:'#ffffff'}, {name:'Синий', hex:'#2b4c7e'}],
-      longDesc: 'PW50 — это идеальный первый питбайк. Автоматическая коробка, ограничитель скорости и низкая посадка позволяют безопасно освоить азы езды и почувствовать контроль над машиной.',
-      specs: [
-        {dt:'Двигатель', dd:'2-тактный, бензиновый'},
-        {dt:'Объём', dd:'50 куб. см'},
-        {dt:'Коробка передач', dd:'Автоматическая'},
-        {dt:'Тормоза', dd:'Барабанные'},
-        {dt:'Вес', dd:'39 кг'}
-      ]
+      longDesc: 'PW50 — идеальный первый питбайк. Автоматическая коробка и ограничитель скорости.',
+      specs: [{dt:'Двигатель', dd:'2-тактный'}, {dt:'Объём', dd:'50 куб. см'}, {dt:'КПП', dd:'Автоматическая'}, {dt:'Вес', dd:'39 кг'}]
     },
     { 
       id:'xb140', name:'PitRush XB140 Enduro', desc:'Для леса, грязи и дальних вылазок.', price:119900,
       img:'https://commons.wikimedia.org/wiki/Special:FilePath/X_motos_xb_33_140.jpg?width=600',
       sizes: ['140cc', '160cc'],
       colors: [{name:'Зеленый', hex:'#3a6b4a'}, {name:'Черный', hex:'#1c1b19'}],
-      longDesc: 'XB140 Enduro — это питбайк, заточенный под бездорожье. Высокий клиренс, защита двигателя и длинноходная подвеска позволяют проходить грязь, корни и камни там, где другие сдаются.',
-      specs: [
-        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
-        {dt:'Объём', dd:'140 куб. см'},
-        {dt:'Коробка передач', dd:'Механическая, 5 ступеней'},
-        {dt:'Тормоза', dd:'Дисковые'},
-        {dt:'Вес', dd:'88 кг'}
-      ]
+      longDesc: 'XB140 Enduro — питбайк, заточенный под бездорожье. Высокий клиренс и длинноходная подвеска.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'140 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'88 кг'}]
     },
-    
-    // --- ГАЗЯВА НЕ ДОРОГО (НАПИТКИ) ---
+    { 
+      id:'junior', name:'PitRush Junior 110', desc:'Лёгкий старт для подростков.', price:64900,
+      img:'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80',
+      sizes: ['110cc'],
+      colors: [{name:'Красный', hex:'#e63946'}, {name:'Белый', hex:'#ffffff'}],
+      longDesc: 'Junior 110 — переходный этап от детского PW50 к полноценным моделям.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'110 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'65 кг'}]
+    },
+    { 
+      id:'titan', name:'PitRush Titan 190', desc:'Максимум мощности для профи.', price:149900,
+      img:'https://images.unsplash.com/photo-1558980664-10ea1f6c6eb1?w=600&q=80',
+      sizes: ['190cc'],
+      colors: [{name:'Карбон', hex:'#2b2b2b'}, {name:'Красный', hex:'#e63946'}],
+      longDesc: 'Titan 190 — это зверь. Огромный крутящий момент, усиленная рама. Не для новичков.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'190 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'95 кг'}]
+    },
+    { 
+      id:'falcon', name:'PitRush Falcon 150', desc:'Универсал для любых задач.', price:115000,
+      img:'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600&q=80',
+      sizes: ['150cc'],
+      colors: [{name:'Синий', hex:'#2b4c7e'}, {name:'Оранжевый', hex:'#f77f00'}],
+      longDesc: 'Falcon 150 — золотая середина. Достаточно мощности для прыжков и надёжности для леса.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'150 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'84 кг'}]
+    },
+    { 
+      id:'retro', name:'PitRush Retro 125', desc:'Винтажный дизайн, современная начинка.', price:85000,
+      img:'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?w=600&q=80',
+      sizes: ['125cc'],
+      colors: [{name:'Хаки', hex:'#6b705c'}, {name:'Кремовый', hex:'#f4e2c6'}],
+      longDesc: 'Retro 125 выглядит как классика 70-х, но едет как современный питбайк.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'125 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'78 кг'}]
+    },
+    { 
+      id:'muddog', name:'PitRush MudDog 140', desc:'Грязевой монстр для эндуро.', price:109000,
+      img:'https://images.unsplash.com/photo-1547637387-6f7b1e1697a2?w=600&q=80',
+      sizes: ['140cc'],
+      colors: [{name:'Камуфляж', hex:'#4b5320'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'MudDog 140 создан для грязи. Зубчатые покрышки и защита картера.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'140 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'86 кг'}]
+    },
+    { 
+      id:'mini', name:'PitRush MiniRacer 90', desc:'Юркий карт-байк для закрытых трасс.', price:69900,
+      img:'https://images.unsplash.com/photo-1558980394-0b7e4d1d6b50?w=600&q=80',
+      sizes: ['90cc'],
+      colors: [{name:'Желтый', hex:'#e8c33d'}, {name:'Красный', hex:'#e63946'}],
+      longDesc: 'MiniRacer 90 — маленький, но очень злой. Идеален для картодромов.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'90 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'60 кг'}]
+    },
+    // 10 НОВЫХ ПИТБАЙКОВ
+    { 
+      id:'enduro250', name:'PitRush Enduro 250', desc:'Максимальная кубатура для дальних рейдов.', price:189900,
+      img:'https://images.unsplash.com/photo-1558981359-219d6364c9c8?w=600&q=80',
+      sizes: ['250cc'],
+      colors: [{name:'Белый', hex:'#ffffff'}, {name:'Красный', hex:'#e63946'}],
+      longDesc: 'Самый мощный эндуро в линейке. Двигатель 250 куб. см легко тянет в горку с любым райдером.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'250 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'98 кг'}]
+    },
+    { 
+      id:'supermoto', name:'PitRush SuperMoto 160', desc:'Для асфальта и скользких поворотов.', price:125000,
+      img:'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600&q=80',
+      sizes: ['160cc'],
+      colors: [{name:'Черный', hex:'#1c1b19'}, {name:'Оранжевый', hex:'#f77f00'}],
+      longDesc: 'Гладкие слики вместо внедорожной резины. Идеален для города и картинга.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'160 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'80 кг'}]
+    },
+    { 
+      id:'kids70', name:'PitRush Kids 70', desc:'Самый маленький и безопасный.', price:45900,
+      img:'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?w=600&q=80',
+      sizes: ['70cc'],
+      colors: [{name:'Розовый', hex:'#e88bb4'}, {name:'Голубой', hex:'#87ceeb'}],
+      longDesc: 'Для самых юных райдеров. Ограничение скорости и мягкий ход подвески.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'70 куб. см'}, {dt:'КПП', dd:'Автоматическая'}, {dt:'Вес', dd:'45 кг'}]
+    },
+    { 
+      id:'cross140', name:'PitRush Cross 140', desc:'Классический мотокросс для питбайка.', price:112000,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CRF50_mod.jpg?width=600',
+      sizes: ['140cc'],
+      colors: [{name:'Синий', hex:'#2b4c7e'}, {name:'Желтый', hex:'#e8c33d'}],
+      longDesc: 'Заточен под трамплины. Усиленные пружины и спортивные покрышки.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'140 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'79 кг'}]
+    },
+    { 
+      id:'trail125', name:'PitRush Trail 125', desc:'Прогулочный вариант по лесам.', price:82000,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/X_motos_xb_33_140.jpg?width=600',
+      sizes: ['125cc'],
+      colors: [{name:'Хаки', hex:'#6b705c'}, {name:'Серый', hex:'#888888'}],
+      longDesc: 'Мягкая подвеска и ровный крутящий момент. Для спокойной езды по пересеченной местности.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'125 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'82 кг'}]
+    },
+    { 
+      id:'carbon150', name:'PitRush Carbon 150', desc:'Облегченная рама и карбоновые детали.', price:159900,
+      img:'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80',
+      sizes: ['150cc'],
+      colors: [{name:'Карбон', hex:'#2b2b2b'}],
+      longDesc: 'Самый легкий питбайк в классе 150сс. Карбоновая защита и облегченный маятник.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'150 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'72 кг'}]
+    },
+    { 
+      id:'electric', name:'PitRush Electric E1', desc:'Электропитбайк без шума и бензина.', price:135000,
+      img:'https://images.unsplash.com/photo-1558980664-10ea1f6c6eb1?w=600&q=80',
+      sizes: ['60V', '72V'],
+      colors: [{name:'Зеленый', hex:'#3a6b4a'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'Бесшумный драйв. Литий-ионный аккумулятор хватает на 2 часа активной езды.',
+      specs: [{dt:'Двигатель', dd:'Электрический'}, {dt:'Мощность', dd:'3 кВт'}, {dt:'Батарея', dd:'60V 20Ah'}, {dt:'Вес', dd:'65 кг'}]
+    },
+    { 
+      id:'classic90', name:'PitRush Classic 90', desc:'Ретро-стиль для города.', price:75000,
+      img:'https://images.unsplash.com/photo-1547637387-6f7b1e1697a2?w=600&q=80',
+      sizes: ['90cc'],
+      colors: [{name:'Бордовый', hex:'#800020'}, {name:'Кремовый', hex:'#f4e2c6'}],
+      longDesc: 'Классические формы, хромированные детали и современный надежный двигатель.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'90 куб. см'}, {dt:'КПП', dd:'Механическая, 4 ст.'}, {dt:'Вес', dd:'70 кг'}]
+    },
+    { 
+      id:'rally180', name:'PitRush Rally 180', desc:'Для дальних путешествий.', price:142000,
+      img:'https://images.unsplash.com/photo-1558980394-0b7e4d1d6b50?w=600&q=80',
+      sizes: ['180cc'],
+      colors: [{name:'Белый', hex:'#ffffff'}, {name:'Синий', hex:'#2b4c7e'}],
+      longDesc: 'Увеличенный бак и багажные крепления. Создан для многодневных рейдов.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'180 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'92 кг'}]
+    },
+    { 
+      id:'beast212', name:'PitRush Beast 212', desc:'Безумная мощность 212сс.', price:175000,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/PitBike.jpg?width=600',
+      sizes: ['212cc'],
+      colors: [{name:'Красный', hex:'#e63946'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'Монстр бездорожья. Двигатель 212 куб. см вырывает руль из рук при резком газе.',
+      specs: [{dt:'Двигатель', dd:'4-тактный'}, {dt:'Объём', dd:'212 куб. см'}, {dt:'КПП', dd:'Механическая, 5 ст.'}, {dt:'Вес', dd:'96 кг'}]
+    },
+
+    // --- ГАЗЯВА (15 шт) ---
     { 
       id:'gaz1', name:'Газява Кола', desc:'Классический вкус, много газа.', price:99,
       img:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=80',
       sizes: ['0.5 л', '1 л', '1.5 л'],
       colors: [{name:'Классика', hex:'#4a2c1b'}, {name:'Вишня', hex:'#a11'}],
-      longDesc: 'Та самая кола, которая отлично утоляет жажду после активной езды. Плотная газация и классический сладкий вкус.',
+      longDesc: 'Та самая кола, которая отлично утоляет жажду после активной езды.',
       isGazyava: true,
-      specs: [
-        {dt:'Тип', dd:'Газированный напиток'},
-        {dt:'Вкус', dd:'Кола / Вишня'},
-        {dt:'Упаковка', dd:'Пластиковая бутылка'},
-        {dt:'Срок годности', dd:'6 месяцев'}
-      ]
+      specs: [{dt:'Тип', dd:'Газированный напиток'}, {dt:'Вкус', dd:'Кола / Вишня'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
     },
     { 
       id:'gaz2', name:'Газява Дюшес', desc:'Тот самый вкус из детства.', price:89,
       img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80',
       sizes: ['0.5 л', '1 л'],
       colors: [{name:'Груша', hex:'#c5d86d'}],
-      longDesc: 'Ностальгический лимонад с ярким вкусом груши. Не слишком приторный, с освежающим эффектом. Вспомни лето у бабушки в деревне.',
+      longDesc: 'Ностальгический лимонад с ярким вкусом груши. Вспомни лето у бабушки.',
       isGazyava: true,
-      specs: [
-        {dt:'Тип', dd:'Лимонад'},
-        {dt:'Вкус', dd:'Груша (Дюшес)'},
-        {dt:'Упаковка', dd:'Стеклянная бутылка'},
-        {dt:'Срок годности', dd:'12 месяцев'}
-      ]
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Груша (Дюшес)'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'12 мес.'}]
     },
     { 
       id:'gaz3', name:'Газява Энерджи', desc:'Заряд бодрости для новых трюков.', price:149,
       img:'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=600&q=80',
       sizes: ['0.45 л', '0.5 л'],
       colors: [{name:'Кислота', hex:'#a6ff00'}, {name:'Тропик', hex:'#ff9900'}],
-      longDesc: 'Энергетик для тех, кто не собирается сбавлять обороты. Кофеин, таурин и витамины группы B для поддержания сил на трассе.',
+      longDesc: 'Энергетик для тех, кто не собирается сбавлять обороты на трассе.',
       isGazyava: true,
-      specs: [
-        {dt:'Тип', dd:'Энергетический напиток'},
-        {dt:'Вкус', dd:'Цитрус / Тропик'},
-        {dt:'Упаковка', dd:'Жестяная банка'},
-        {dt:'Особенности', dd:'Содержит кофеин'}
-      ]
+      specs: [{dt:'Тип', dd:'Энергетик'}, {dt:'Вкус', dd:'Цитрус / Тропик'}, {dt:'Упаковка', dd:'Жесть'}, {dt:'Особенности', dd:'Кофеин'}]
+    },
+    { 
+      id:'gaz4', name:'Газява Байкал', desc:'Легендарный вкус, бодрящий и терпкий.', price:99,
+      img:'https://images.unsplash.com/photo-1606168094336-48f205276929?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Классика', hex:'#2d3b30'}],
+      longDesc: 'Напиток на травах, который идеально утоляет жажду в жаркий день.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Газировка'}, {dt:'Вкус', dd:'Травяной (Байкал)'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    { 
+      id:'gaz5', name:'Газява Тархун', desc:'Ярко-зеленый, сладкий и освежающий.', price:89,
+      img:'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Тархун', hex:'#3c9e4e'}],
+      longDesc: 'Вкус детства с нотками эстрагона. Популярен за освежающий эффект.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Тархун'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    { 
+      id:'gaz6', name:'Газява Мохито', desc:'Освежающий микс лайма и мяты.', price:109,
+      img:'https://images.unsplash.com/photo-1527761939622-911909463b86?w=600&q=80',
+      sizes: ['0.5 л'],
+      colors: [{name:'Лайм', hex:'#92e077'}],
+      longDesc: 'Безалкогольный мохито. Взрыв прохлады после долгого заезда под солнцем.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Коктейль'}, {dt:'Вкус', dd:'Мята и лайм'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'12 мес.'}]
+    },
+    { 
+      id:'gaz7', name:'Газява Крем-Сода', desc:'Нежный сливочный вкус.', price:99,
+      img:'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Сливочный', hex:'#d4b886'}],
+      longDesc: 'Классическая крем-сода. Мягкий вкус для отдыха после тренировки.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Газировка'}, {dt:'Вкус', dd:'Крем-сода'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    { 
+      id:'gaz8', name:'Газява Арбуз', desc:'Освежающий арбузный лимонад.', price:89,
+      img:'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?w=600&q=80',
+      sizes: ['0.5 л', '1.5 л'],
+      colors: [{name:'Арбуз', hex:'#ff6b6b'}],
+      longDesc: 'Летнее настроение в бутылке. Сладкий, сочный и невероятно освежающий.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Арбуз'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    { 
+      id:'gaz9', name:'Газява Цитрус-Микс', desc:'Оранжевый заряд витамина С.', price:89,
+      img:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Апельсин', hex:'#ff8c00'}],
+      longDesc: 'Взрывной цитрусовый вкус, который придаст энергии на весь день.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Газировка'}, {dt:'Вкус', dd:'Цитрус-микс'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    // 6 НОВЫХ ГАЗЯВ
+    { 
+      id:'gaz10', name:'Газява Лимонад', desc:'Классический прозрачный лимонад.', price:79,
+      img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Лимон', hex:'#fde047'}],
+      longDesc: 'Традиционный лимонад с легкой кислинкой. Отлично утоляет жажду.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Лимон'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'12 мес.'}]
+    },
+    { 
+      id:'gaz11', name:'Газява Буратино', desc:'Вкус золотого ключика.', price:95,
+      img:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=80',
+      sizes: ['0.5 л'],
+      colors: [{name:'Золотой', hex:'#fbbf24'}],
+      longDesc: 'Сладкий и насыщенный лимонад, знакомый каждому с детства.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Цитрус'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'12 мес.'}]
+    },
+    { 
+      id:'gaz12', name:'Газява Квас', desc:'Традиционный хлебный квас.', price:85,
+      img:'https://images.unsplash.com/photo-1606168094336-48f205276929?w=600&q=80',
+      sizes: ['0.5 л', '1.5 л'],
+      colors: [{name:'Темный', hex:'#4a2c1b'}],
+      longDesc: 'Настоящий хлебный квас с освежающей кислинкой. Идеален для лета.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Квас'}, {dt:'Вкус', dd:'Хлебный'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'4 мес.'}]
+    },
+    { 
+      id:'gaz13', name:'Газява Саяны', desc:'Еще один легендарный вкус.', price:99,
+      img:'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Бордовый', hex:'#800020'}],
+      longDesc: 'Пряный и насыщенный вкус, который ни с чем не спутаешь.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Газировка'}, {dt:'Вкус', dd:'Травяной'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'6 мес.'}]
+    },
+    { 
+      id:'gaz14', name:'Газява Фейхоа', desc:'Экзотический кисло-сладкий вкус.', price:109,
+      img:'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600&q=80',
+      sizes: ['0.5 л'],
+      colors: [{name:'Зеленый', hex:'#3c9e4e'}],
+      longDesc: 'Освежающий напиток с ярким вкусом фейхоа. Для любителей экзотики.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Лимонад'}, {dt:'Вкус', dd:'Фейхоа'}, {dt:'Упаковка', dd:'Стекло'}, {dt:'Срок годности', dd:'12 мес.'}]
+    },
+    { 
+      id:'gaz15', name:'Газява Манго', desc:'Тропический микс манго и маракуйи.', price:119,
+      img:'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Оранжевый', hex:'#ff8c00'}],
+      longDesc: 'Яркий тропический вкус. Настоящий отпуск в бутылке.',
+      isGazyava: true,
+      specs: [{dt:'Тип', dd:'Сокосодержащий'}, {dt:'Вкус', dd:'Манго-маракуйя'}, {dt:'Упаковка', dd:'Пластик'}, {dt:'Срок годности', dd:'6 мес.'}]
     }
   ];
 
