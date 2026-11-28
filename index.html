@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>бабушкин сундук</title>
+<title>PitRush — питбайки и напитки для драйва</title>
 
 <!-- Библиотека для генерации QR-кода -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -31,7 +31,7 @@
 
 <style>
   :root{
-    --bg:#faf7f2; --ink:#1c1b19; --muted:#6b675f; --accent:#b45309;
+    --bg:#faf7f2; --ink:#1c1b19; --muted:#6b675f; --accent:#e63946;
     --card:#fff; --line:#e7e1d8; --card-border:#1c1b19; --radius:14px;
   }
   *{box-sizing:border-box}
@@ -47,7 +47,7 @@
   .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
   .logo{font-weight:800;letter-spacing:.5px;font-size:20px;text-decoration:none}
   .logo span{color:var(--accent)}
-  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500}
+  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s;}
   nav a:hover{color:var(--ink)}
   .back-link{display:none;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
   .back-link:hover{color:var(--ink)}
@@ -58,8 +58,8 @@
 
   body.view-product nav{display:none}
   body.view-product .back-link{display:inline-block}
-  #view-home, #view-product{animation:fade .22s ease}
-  #view-product[hidden], #view-home[hidden]{display:none}
+  #view-home, #view-product, #view-gazyava{animation:fade .22s ease}
+  [hidden]{display:none !important}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
   /* ===== ГЛАВНАЯ ===== */
@@ -314,10 +314,11 @@
 
 <header>
   <div class="wrap bar">
-    <a href="#/" class="logo" id="logoLink">Бабушкин <span>клубок</span></a>
+    <a href="#/" class="logo" id="logoLink">Pit<span>Rush</span></a>
     <a href="#/" class="back-link" id="backLink">← В каталог</a>
     <nav>
       <a href="#catalog">Каталог</a>
+      <a href="#/gazyava" style="color:var(--accent);">Газява не дорого</a>
       <a href="#why">Почему мы</a>
       <a href="#footer">Контакты</a>
     </nav>
@@ -326,37 +327,47 @@
 </header>
 
 <main>
+  <!-- ===== ГЛАВНАЯ ===== -->
   <div id="view-home">
     <section class="wrap hero">
       <div>
-        <h1>Носки, которые<br>не сползают.</h1>
-        <p>Плотная вязка, усиленная пятка и мысок, дышащий хлопок. Связано с заботой — как у бабушки, только ровнее.</p>
+        <h1>Питбайки для<br>настоящего драйва.</h1>
+        <p>Мощные двигатели, усиленная подвеска и лёгкость управления. Газ в пол — и ты уже впереди.</p>
         <a href="#catalog" class="cta">Смотреть каталог</a>
       </div>
       <div class="hero-art">
-        <img src="https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=800&q=80" alt="Носки" loading="eager">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PitBike.jpg?width=800" alt="Питбайк" loading="eager">
       </div>
     </section>
 
     <section class="wrap" id="catalog">
-      <h2>Каталог</h2>
-      <p class="sub">Шесть моделей. Каждая — по 3 пары в упаковке.</p>
+      <h2>Каталог питбайков</h2>
+      <p class="sub">Шесть моделей. Каждая — заряд адреналина.</p>
       <div class="grid" id="productGrid"></div>
     </section>
 
     <section class="wrap" id="why">
-      <h2>Почему «Бабушкин клубок»</h2>
+      <h2>Почему PitRush</h2>
       <p class="sub">Коротко и по делу.</p>
       <div class="features">
-        <div class="feature"><div class="ic">🧵</div><b>Хлопок 80%</b><p>Дышит и не парит. Эластан держит форму после десятков стирок.</p></div>
-        <div class="feature"><div class="ic">💪</div><b>Усиленная пятка</b><p>Двойная нить в зоне износа — носки живут дольше сезона.</p></div>
+        <div class="feature"><div class="ic">⚡</div><b>Мощные двигатели</b><p>От 125 до 160 куб. см. Мгновенный отклик на газ.</p></div>
+        <div class="feature"><div class="ic">🛠️</div><b>Усиленная подвеска</b><p>Пружины и амортизаторы, рассчитанные на прыжки и жёсткое бездорожье.</p></div>
         <div class="feature"><div class="ic">🚚</div><b>Доставка за 1–3 дня</b><p>По Москве — курьером, по России — СДЭК или Почтой.</p></div>
         <div class="feature"><div class="ic">↩️</div><b>Возврат 30 дней</b><p>Не подошло — вернём деньги без вопросов.</p></div>
       </div>
     </section>
   </div>
 
-  <!-- ===== УНИВЕРСАЛЬНАЯ СТРАНИЦА ТОВАРА ===== -->
+  <!-- ===== ВКЛАДКА: ГАЗЯВА НЕ ДОРОГО ===== -->
+  <div id="view-gazyava" hidden>
+    <section class="wrap" style="padding: 56px 0;">
+      <h2>Газява не дорого</h2>
+      <p class="sub">Освежающие напитки для перерыва между заездами. Дешево, со вкусом и с газом.</p>
+      <div class="grid" id="gazyavaGrid"></div>
+    </section>
+  </div>
+
+  <!-- ===== СТРАНИЦА ТОВАРА ===== -->
   <div id="view-product" hidden>
     <div class="wrap product">
       <div class="gallery">
@@ -374,12 +385,12 @@
         <p class="lead" id="det-desc"></p>
         
         <div class="selector-group">
-          <label>Выберите размер</label>
+          <label id="det-size-label">Выберите объём / размер</label>
           <div class="size-grid" id="det-sizes"></div>
         </div>
 
         <div class="selector-group">
-          <label>Выберите цвет</label>
+          <label id="det-color-label">Выберите цвет / вкус</label>
           <div class="color-grid" id="det-colors"></div>
         </div>
 
@@ -403,18 +414,13 @@
 
     <section class="wrap section">
       <h2>Характеристики</h2>
-      <div class="specs">
-        <dl class="spec"><dt>Состав</dt><dd>80% хлопок, 15% полиэстер, 5% эластан</dd></dl>
-        <dl class="spec"><dt>Подкладка</dt><dd>Зависит от модели</dd></dl>
-        <dl class="spec"><dt>Размерный ряд</dt><dd>Универсальный</dd></dl>
-        <dl class="spec"><dt>В упаковке</dt><dd>3 пары</dd></dl>
-        <dl class="spec"><dt>Уход</dt><dd>Стирка 30°, без отбеливателя</dd></dl>
-        <dl class="spec"><dt>Страна</dt><dd>Россия</dd></dl>
+      <div class="specs" id="det-specs">
+        <!-- Заполняется динамически -->
       </div>
     </section>
 
     <section class="wrap section">
-      <h2>Почему эти носки</h2>
+      <h2>Почему стоит брать</h2>
       <div class="longtext" id="det-longtext">
         <p>Описание товара...</p>
       </div>
@@ -424,7 +430,7 @@
 
 <footer id="footer">
   <div class="wrap">
-    <div>© 2026 Бабушкин клубок · <a href="mailto:robrun272@gmail.com" class="link">robrun272@gmail.com</a></div>
+    <div>© 2026 PitRush · <a href="mailto:robrun272@gmail.com" class="link">robrun272@gmail.com</a></div>
     <div>
       Горячая линия: <a href="https://discord.gg/T9m7yE8Ny" class="phone" target="_blank" rel="noopener noreferrer">Discord-канал</a> · Оплата при получении · Доставка по РФ
     </div>
@@ -437,7 +443,7 @@
     <h2>Корзина</h2>
     <button class="close" id="closeCart" aria-label="Закрыть">×</button>
   </div>
-  <div class="items" id="items"><div class="empty">Пока пусто. Добавь носки →</div></div>
+  <div class="items" id="items"><div class="empty">Пока пусто. Добавь товар →</div></div>
   <div class="drawer-foot">
     <div class="total"><span>Итого</span><span id="total">0 ₽</span></div>
     <button class="checkout" id="checkout" disabled>Оформить заказ</button>
@@ -514,54 +520,140 @@
 <script>
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/ВАШ_ID'; 
 
-  // --- ПЕРЕМЕННЫЕ ДЛЯ ПРОМОКОДА ---
   let isPromoApplied = false;
   const PROMO_CODE = 'GAZYAVATOP';
   const DISCOUNT_PERCENT = 15;
 
   const PRODUCTS = [
+    // --- ОСНОВНОЙ КАТАЛОГ (ПИТБАЙКИ) ---
     { 
-      id:'classic', name:'Классика чёрная', desc:'Хлопок 80%, 3 пары. На каждый день.', price:690,
-      img:'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=600&q=80',
-      sizes: ['36-40', '41-45'],
-      colors: [{name:'Черный', hex:'#1c1b19'}, {name:'Темно-серый', hex:'#4a4a4a'}],
-      longDesc: 'Классические чёрные носки — база любого гардероба. Плотная вязка, усиленная пятка и дышащий хлопок.'
+      id:'storm', name:'PitRush Storm 125', desc:'Лёгкий и резвый. Идеален для первых прыжков.', price:89900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/PitBike.jpg?width=600',
+      sizes: ['125cc', '140cc'],
+      colors: [{name:'Красный', hex:'#e63946'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'PitRush Storm 125 — это малый вес, цепкая подвеска и двигатель, который моментально откликается на газ. Отличный выбор для тех, кто только начинает осваивать питбайк.',
+      specs: [
+        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
+        {dt:'Объём', dd:'125 куб. см'},
+        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
+        {dt:'Тормоза', dd:'Дисковые'},
+        {dt:'Вес', dd:'75 кг'}
+      ]
     },
     { 
-      id:'stripes', name:'Полоска', desc:'Морской стиль, усиленная пятка.', price:750,
-      img:'https://images.unsplash.com/photo-1582966772680-860e372bb558?w=600&q=80',
-      sizes: ['36-40', '41-45'],
-      colors: [{name:'Синий', hex:'#2b4c7e'}, {name:'Красный', hex:'#a62828'}],
-      longDesc: 'Морской стиль в полоску. Отлично смотрятся с джинсами и кедами. В упаковке 3 пары.'
+      id:'blaze', name:'PitRush Blaze 140', desc:'Золотая середина: мощность и контроль.', price:109900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CRF50_mod.jpg?width=600',
+      sizes: ['140cc', '160cc'],
+      colors: [{name:'Оранжевый', hex:'#f77f00'}, {name:'Синий', hex:'#2b4c7e'}],
+      longDesc: 'Blaze 140 — это баланс между мощностью и управляемостью. Двигатель 140 куб. см даёт уверенный подхват, а усиленная рама и амортизаторы позволяют прыгать выше и приземляться мягче.',
+      specs: [
+        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
+        {dt:'Объём', dd:'140 куб. см'},
+        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
+        {dt:'Тормоза', dd:'Дисковые'},
+        {dt:'Вес', dd:'82 кг'}
+      ]
     },
     { 
-      id:'sport', name:'Спорт', desc:'Амортизация, сетчатая вязка.', price:790,
-      img:'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600&q=80',
-      sizes: ['36-40', '41-45', '46-48'],
-      colors: [{name:'Белый', hex:'#ffffff'}, {name:'Серый', hex:'#888888'}, {name:'Черный', hex:'#1c1b19'}],
-      longDesc: 'Спортивные носки с амортизацией в зоне стопы. Сетчатая вязка обеспечивает отличную вентиляцию.'
+      id:'kxd', name:'PitRush KXD Pro', desc:'Гоночная геометрия, жёсткая подвеска.', price:129900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/Kxd.jpg?width=600',
+      sizes: ['140cc', '160cc'],
+      colors: [{name:'Жёлтый', hex:'#e8c33d'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'KXD Pro — это машина для трека. Более злая геометрия, регулируемые амортизаторы и двигатель 160 куб. см позволяют атаковать повороты и вылетать с трамплинов на полном газу.',
+      specs: [
+        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
+        {dt:'Объём', dd:'160 куб. см'},
+        {dt:'Коробка передач', dd:'Механическая, 4 ступени'},
+        {dt:'Тормоза', dd:'Дисковые'},
+        {dt:'Вес', dd:'86 кг'}
+      ]
     },
     { 
-      id:'warm', name:'Зимние', desc:'С флисовой подкладкой, согреют в мороз.', price:990,
-      img:'img/warm.jpg',
-      sizes: ['36-40', '41-45'],
-      colors: [{name:'Сине-белый', hex:'#1d3557'}, {name:'Коричневый', hex:'#6b4c3a'}],
-      longDesc: 'Высокий ворот, мягкая флисовая подкладка и плотная вязка. Держат тепло до −25 °C, не сползают и не жмут.'
+      id:'rm85', name:'PitRush RM85', desc:'Лёгкий, как перо, злой, как пчела.', price:95900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki_RM85_01.jpg?width=600',
+      sizes: ['85cc', '125cc'],
+      colors: [{name:'Синий', hex:'#2b4c7e'}, {name:'Белый', hex:'#ffffff'}],
+      longDesc: 'RM85 — это классика малого класса. Небольшой вес, отзывчивый двигатель и надёжная конструкция делают его отличным выбором для обучения и активного отдыха.',
+      specs: [
+        {dt:'Двигатель', dd:'2-тактный, бензиновый'},
+        {dt:'Объём', dd:'85 куб. см'},
+        {dt:'Коробка передач', dd:'Механическая, 6 ступеней'},
+        {dt:'Тормоза', dd:'Дисковые'},
+        {dt:'Вес', dd:'68 кг'}
+      ]
     },
     { 
-      id:'cute', name:'С принтом', desc:'Весёлые узоры, 3 пары.', price:720,
-      img:'https://images.unsplash.com/photo-1575444719843-3fb339e94fb3?w=600&q=80',
-      sizes: ['36-40', '41-45'],
-      colors: [{name:'Розовый', hex:'#e88bb4'}, {name:'Желтый', hex:'#e8c33d'}],
-      longDesc: 'Яркие носки с весёлыми узорами. Поднимают настроение и отлично подходят для подарка.'
+      id:'pw50', name:'PitRush PW50', desc:'Стартовая модель для детей и новичков.', price:54900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/Yam_PW50.jpg?width=600',
+      sizes: ['50cc'],
+      colors: [{name:'Белый', hex:'#ffffff'}, {name:'Синий', hex:'#2b4c7e'}],
+      longDesc: 'PW50 — это идеальный первый питбайк. Автоматическая коробка, ограничитель скорости и низкая посадка позволяют безопасно освоить азы езды и почувствовать контроль над машиной.',
+      specs: [
+        {dt:'Двигатель', dd:'2-тактный, бензиновый'},
+        {dt:'Объём', dd:'50 куб. см'},
+        {dt:'Коробка передач', dd:'Автоматическая'},
+        {dt:'Тормоза', dd:'Барабанные'},
+        {dt:'Вес', dd:'39 кг'}
+      ]
     },
     { 
-      id:'white', name:'Белые', desc:'Базовые белые, хлопок 80%.', price:690,
-      img:'https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=600&q=80',
-      sizes: ['36-40', '41-45'],
-      colors: [{name:'Белый', hex:'#ffffff'}, {name:'Светло-серый', hex:'#e0e0e0'}],
-      longDesc: 'Идеально белые носки из 80% хлопка. Не желтеют после стирки, сохраняют форму.'
+      id:'xb140', name:'PitRush XB140 Enduro', desc:'Для леса, грязи и дальних вылазок.', price:119900,
+      img:'https://commons.wikimedia.org/wiki/Special:FilePath/X_motos_xb_33_140.jpg?width=600',
+      sizes: ['140cc', '160cc'],
+      colors: [{name:'Зеленый', hex:'#3a6b4a'}, {name:'Черный', hex:'#1c1b19'}],
+      longDesc: 'XB140 Enduro — это питбайк, заточенный под бездорожье. Высокий клиренс, защита двигателя и длинноходная подвеска позволяют проходить грязь, корни и камни там, где другие сдаются.',
+      specs: [
+        {dt:'Двигатель', dd:'4-тактный, бензиновый'},
+        {dt:'Объём', dd:'140 куб. см'},
+        {dt:'Коробка передач', dd:'Механическая, 5 ступеней'},
+        {dt:'Тормоза', dd:'Дисковые'},
+        {dt:'Вес', dd:'88 кг'}
+      ]
     },
+    
+    // --- ГАЗЯВА НЕ ДОРОГО (НАПИТКИ) ---
+    { 
+      id:'gaz1', name:'Газява Кола', desc:'Классический вкус, много газа.', price:99,
+      img:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=80',
+      sizes: ['0.5 л', '1 л', '1.5 л'],
+      colors: [{name:'Классика', hex:'#4a2c1b'}, {name:'Вишня', hex:'#a11'}],
+      longDesc: 'Та самая кола, которая отлично утоляет жажду после активной езды. Плотная газация и классический сладкий вкус.',
+      isGazyava: true,
+      specs: [
+        {dt:'Тип', dd:'Газированный напиток'},
+        {dt:'Вкус', dd:'Кола / Вишня'},
+        {dt:'Упаковка', dd:'Пластиковая бутылка'},
+        {dt:'Срок годности', dd:'6 месяцев'}
+      ]
+    },
+    { 
+      id:'gaz2', name:'Газява Дюшес', desc:'Тот самый вкус из детства.', price:89,
+      img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80',
+      sizes: ['0.5 л', '1 л'],
+      colors: [{name:'Груша', hex:'#c5d86d'}],
+      longDesc: 'Ностальгический лимонад с ярким вкусом груши. Не слишком приторный, с освежающим эффектом. Вспомни лето у бабушки в деревне.',
+      isGazyava: true,
+      specs: [
+        {dt:'Тип', dd:'Лимонад'},
+        {dt:'Вкус', dd:'Груша (Дюшес)'},
+        {dt:'Упаковка', dd:'Стеклянная бутылка'},
+        {dt:'Срок годности', dd:'12 месяцев'}
+      ]
+    },
+    { 
+      id:'gaz3', name:'Газява Энерджи', desc:'Заряд бодрости для новых трюков.', price:149,
+      img:'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=600&q=80',
+      sizes: ['0.45 л', '0.5 л'],
+      colors: [{name:'Кислота', hex:'#a6ff00'}, {name:'Тропик', hex:'#ff9900'}],
+      longDesc: 'Энергетик для тех, кто не собирается сбавлять обороты. Кофеин, таурин и витамины группы B для поддержания сил на трассе.',
+      isGazyava: true,
+      specs: [
+        {dt:'Тип', dd:'Энергетический напиток'},
+        {dt:'Вкус', dd:'Цитрус / Тропик'},
+        {dt:'Упаковка', dd:'Жестяная банка'},
+        {dt:'Особенности', dd:'Содержит кофеин'}
+      ]
+    }
   ];
 
   const $ = s => document.querySelector(s);
@@ -569,7 +661,7 @@
   const byId = id => PRODUCTS.find(p => p.id === id);
 
   /* ===== КОРЗИНА ===== */
-  const cart = new Map(); // ключ: "id|размер|цвет"
+  const cart = new Map(); 
 
   function addToCart(baseId, qty, size, color){
     const key = `${baseId}|${size}|${color}`;
@@ -608,7 +700,7 @@
   function renderCart(){
     const items = $('#items');
     if (cart.size === 0){
-      items.innerHTML = '<div class="empty">Пока пусто. Добавь носки →</div>';
+      items.innerHTML = '<div class="empty">Пока пусто. Добавь товар →</div>';
     } else {
       items.innerHTML = [...cart.entries()].map(([key,q])=>{
         const [baseId, size, color] = key.split('|');
@@ -649,7 +741,7 @@
     changeQty(b.dataset.key, Number(b.dataset.d));
   });
 
-  /* ===== ЛОГИКА ПРОМОКОДА ===== */
+  /* ===== ПРОМОКОД ===== */
   $('#applyPromo').addEventListener('click', () => {
     const code = $('#promoInput').value.trim().toUpperCase();
     const msg = $('#promoMsg');
@@ -657,33 +749,39 @@
     if (code === PROMO_CODE) {
       isPromoApplied = true;
       msg.style.display = 'block';
-      msg.style.color = '#1e6b34'; // Зеленый
+      msg.style.color = '#1e6b34';
       msg.textContent = 'Промокод применён! Скидка 15%.';
       renderCart();
     } else {
       isPromoApplied = false;
       msg.style.display = 'block';
-      msg.style.color = '#a11'; // Красный
+      msg.style.color = '#a11';
       msg.textContent = 'Неверный промокод.';
       renderCart();
     }
   });
 
-  /* ===== КАТАЛОГ ===== */
-  const grid = $('#productGrid');
-  grid.innerHTML = PRODUCTS.map(p => `
-    <article class="card">
-      <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-      <div class="card-body">
-        <h3>${p.name}</h3>
-        <div class="desc">${p.desc}</div>
-        <div class="row">
-          <span class="price">${fmt(p.price)}</span>
-          <button class="add" onclick="event.preventDefault(); window.location.hash='#/product/${p.id}'">Выбрать</button>
+  /* ===== РЕНДЕР КАТАЛОГОВ ===== */
+  function renderGrid(containerId, items) {
+    const container = $(containerId);
+    container.innerHTML = items.map(p => `
+      <article class="card">
+        <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <div class="desc">${p.desc}</div>
+          <div class="row">
+            <span class="price">${fmt(p.price)}</span>
+            <button class="add" onclick="event.preventDefault(); window.location.hash='#/product/${p.id}'">Выбрать</button>
+          </div>
+          <a class="more" href="#/product/${p.id}">Подробнее →</a>
         </div>
-        <a class="more" href="#/product/${p.id}">Подробнее →</a>
-      </div>
-    </article>`).join('');
+      </article>`).join('');
+  }
+
+  // Инициализация каталогов
+  renderGrid('#productGrid', PRODUCTS.filter(p => !p.isGazyava));
+  renderGrid('#gazyavaGrid', PRODUCTS.filter(p => p.isGazyava));
 
   /* ===== DRAWER ===== */
   const overlay = $('#overlay'), drawer = $('#drawer');
@@ -706,6 +804,15 @@
     selectedColor = product.colors[0].name; 
     productQty = 1;
 
+    // Адаптация лейблов под тип товара
+    if (product.isGazyava) {
+      $('#det-size-label').textContent = 'Выберите объём';
+      $('#det-color-label').textContent = 'Выберите вкус';
+    } else {
+      $('#det-size-label').textContent = 'Выберите объём двигателя';
+      $('#det-color-label').textContent = 'Выберите цвет';
+    }
+
     $('#det-img').src = product.img;
     $('#det-img').alt = product.name;
     $('#det-name').textContent = product.name;
@@ -717,6 +824,14 @@
     
     $('#det-desc').textContent = product.desc;
     $('#det-longtext').innerHTML = `<p>${product.longDesc}</p>`;
+
+    // Рендер характеристик
+    const specsEl = $('#det-specs');
+    if (product.specs) {
+      specsEl.innerHTML = product.specs.map(s => `<dl class="spec"><dt>${s.dt}</dt><dd>${s.dd}</dd></dl>`).join('');
+    } else {
+      specsEl.innerHTML = `<dl class="spec"><dt>Информация</dt><dd>Уточняйте у менеджера</dd></dl>`;
+    }
 
     const sizesEl = $('#det-sizes');
     sizesEl.innerHTML = product.sizes.map(s => 
@@ -770,24 +885,48 @@
   /* ===== РОУТИНГ ===== */
   const viewHome = $('#view-home');
   const viewProduct = $('#view-product');
+  const viewGazyava = $('#view-gazyava');
 
   function route(){
-    const match = location.hash.match(/^#\/product\/(\w+)$/);
+    const hash = location.hash;
+    const match = hash.match(/^#\/product\/(\w+)$/);
+    const isGazyava = hash === '#/gazyava';
+
+    viewHome.hidden = true;
+    viewProduct.hidden = true;
+    viewGazyava.hidden = true;
+    document.body.classList.remove('view-product');
+
     if (match) {
       const pid = match[1];
       const product = byId(pid);
       if (product) {
         populateProduct(product);
-        viewHome.hidden = true;
         viewProduct.hidden = false;
         document.body.classList.add('view-product');
         window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
         return;
       }
     }
+
+    if (isGazyava) {
+      viewGazyava.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      return;
+    }
+
+    // Главная
     viewHome.hidden = false;
-    viewProduct.hidden = true;
-    document.body.classList.remove('view-product');
+    
+    if (hash === '#catalog') {
+      setTimeout(() => { document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' }); }, 50);
+    } else if (hash === '#why') {
+      setTimeout(() => { document.getElementById('why').scrollIntoView({ behavior: 'smooth' }); }, 50);
+    } else if (hash === '#footer') {
+      setTimeout(() => { document.getElementById('footer').scrollIntoView({ behavior: 'smooth' }); }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    }
   }
 
   window.addEventListener('hashchange', route);
@@ -846,7 +985,7 @@
     checkoutBtn.style.display = 'none';
   });
 
-  /* ===== ЛОГИКА ОПЛАТЫ ===== */
+  /* ===== ОПЛАТА ===== */
   const paymentModal = $('#paymentModal');
   const payOverlay = $('#payOverlay');
   
@@ -889,7 +1028,6 @@
 
   $('#payDone').addEventListener('click', () => {
     closePaymentModal();
-    // Сбрасываем корзину и промокод
     isPromoApplied = false;
     $('#promoInput').value = '';
     $('#promoMsg').style.display = 'none';
